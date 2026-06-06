@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Infinity Stability</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="composer">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local studio</p>
+            <h1><span class="infinity-mark" aria-hidden="true">∞</span> Infinity Stability</h1>
+          </div>
+          <div class="status" id="keyStatus">Checking API key</div>
+        </header>
+
+        <form id="generateForm" class="panel">
+          <label>
+            <span>Title</span>
+            <input name="title" maxlength="100" placeholder="Neon rain opening cue">
+          </label>
+
+          <label>
+            <span>Prompt</span>
+            <textarea name="prompt" required placeholder="A cinematic synthwave track with warm analog bass, glassy arpeggios, slow drums, reflective mood, spacious reverb, no vocals"></textarea>
+          </label>
+
+          <div class="grid model-format">
+            <label>
+              <span>Model</span>
+              <select name="modelId" id="modelSelect"></select>
+            </label>
+            <label>
+              <span>Format</span>
+              <select name="outputFormat">
+                <option value="mp3">MP3</option>
+                <option value="wav">WAV</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid four">
+            <label>
+              <span>Seconds</span>
+              <input name="duration" type="number" min="1" value="120">
+            </label>
+            <label>
+              <span>Steps</span>
+              <input name="steps" type="number" min="1" max="100" value="8">
+            </label>
+            <label>
+              <span>CFG</span>
+              <input name="cfgScale" type="number" min="1" max="25" step="0.1" value="1">
+            </label>
+            <label>
+              <span>Seed</span>
+              <input name="seed" type="number" min="0" value="0">
+            </label>
+          </div>
+
+          <label>
+            <span>Tags</span>
+            <input name="tags" placeholder="synthwave, instrumental, cue">
+          </label>
+
+          <label>
+            <span>Notes</span>
+            <textarea name="notes" class="small" placeholder="What worked, what to revise, project/client notes"></textarea>
+          </label>
+
+          <button type="submit" id="generateButton">Generate Track</button>
+          <p id="formMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="library">
+        <div class="library-header">
+          <div>
+            <p class="eyebrow">Saved outputs</p>
+            <h2><span class="infinity-mark small" aria-hidden="true">∞</span> Library</h2>
+          </div>
+          <input id="searchInput" class="search" placeholder="Search titles, prompts, tags">
+        </div>
+        <div id="trackList" class="track-list"></div>
+      </section>
+    </main>
+
+    <template id="trackTemplate">
+      <article class="track">
+        <div class="track-main">
+          <input class="track-title">
+          <p class="track-meta"></p>
+          <audio controls preload="metadata"></audio>
+          <details>
+            <summary>Prompt and notes</summary>
+            <p class="track-prompt"></p>
+            <textarea class="track-notes"></textarea>
+            <input class="track-tags" placeholder="tags">
+            <div class="track-actions">
+              <a class="download">Download</a>
+              <button class="save" type="button">Save Metadata</button>
+              <button class="delete" type="button">Delete</button>
+            </div>
+          </details>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
